@@ -1,0 +1,70 @@
+/* Acuarium Piscinas & Spas theme: clean pool water. Bright white and pale aqua, the logo's three blues (cyan, mid blue,
+   deep blue) and its near-black serif wordmark. Headings in Marcellus caps, spaced out like the logo's lettering; body in
+   Figtree. The thin cyan rule under ACUARIUM in the logo comes back under the header and every section title. Report cards are
+   pool-blue with soft light ripples and brushstroke waves echoing the logo mark. Rating colours stay the core's. */
+@font-face{font-family:"Marcellus";font-weight:400;font-display:swap;src:url(fonts/marcellus-400.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(fonts/figtree-400.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:700;font-display:swap;src:url(fonts/figtree-700.woff2) format("woff2")}
+:root{--bg:light-dark(#f5fafd,#0a1826);--card:light-dark(#ffffff,#112438);--ink:light-dark(#0e1b26,#eaf4fb);--mute:light-dark(#5c7182,#9fb6c8);--line:light-dark(#d9e8f2,#1f3850);
+  --accent:light-dark(#0076c0,#4cc0f2);--accent2:#00a3e6;--on-accent:#ffffff;--cyan:#00a3e6;--mid:#0076c0;--deep:#005aa8;
+  --hdr-bg:transparent;--hdr-ink:var(--ink);--hero-bg:#0068b3;--hero-ink:#ffffff;--book-bg:#00539c;--book-ink:#ffffff;
+  --head:"Marcellus",Georgia,serif;--body:"Figtree",system-ui,sans-serif}
+body{line-height:1.55;background-image:linear-gradient(180deg,light-dark(#e6f4fc,#0d2034) 0,transparent 260px);background-repeat:no-repeat}
+h1,h2,h3{font-family:var(--head);font-weight:400;line-height:1.1}
+
+/* Header: the wave mark, ACUARIUM in spaced serif caps, and a thin cyan rule under it like the logo's. */
+header{position:relative;padding-bottom:16px}
+header::after{content:"";position:absolute;left:16px;right:16px;bottom:4px;height:2px;border-radius:1px;background:var(--cyan)}
+header .logo{width:auto;height:34px}header .logo img{height:100%;width:auto;display:block}
+header h1{font-size:23px;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+header .tt span{color:var(--mute);opacity:1;font-size:13px;margin-top:4px;white-space:nowrap;letter-spacing:.02em}
+header .togs{flex-direction:column;gap:6px;align-self:center}
+header .tog{border:1px solid var(--line);background:var(--card);opacity:1}
+header .tog button{position:relative;color:var(--mute);min-height:26px;padding:0 8px;font-size:11px;border-radius:999px}
+header .tog button::after{content:"";position:absolute;left:0;right:0;top:-8px;bottom:-4px}header .tog + .tog button::after{top:-4px;bottom:-8px}
+header .tog button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+@media (max-width:374px){header h1{font-size:19px;letter-spacing:.12em}header .logo{height:28px}}
+
+/* Section titles: spaced serif caps with the cyan rule running out to the edge. */
+.sec{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border-left:0;padding-left:0;margin:28px 0 10px;display:flex;align-items:center;gap:12px}
+.sec::after{content:"";flex:1;height:2px;border-radius:1px;background:var(--cyan);opacity:.8}
+h3.sec{font-size:16px!important;color:var(--mute)}
+
+/* Report cards: pool blue with light ripples on top and the logo's brushstroke waves along the bottom. */
+.card{border-radius:16px}
+.hero{border-radius:22px;padding-bottom:58px;background:linear-gradient(160deg,#0a92d8 0%,#0071bb 52%,#00529e 100%)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cpath d='M0 15 Q15 5 30 15 T60 15 T90 15 T120 15 M0 45 Q15 35 30 45 T60 45 T90 45 T120 45' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E") repeat 0 0/120px 60px}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:64px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 64' preserveAspectRatio='none'%3E%3Cpath d='M-10 34 C60 14 120 50 200 30 S330 10 410 26' fill='none' stroke='%2300a3e6' stroke-width='9' stroke-linecap='round' opacity='.85'/%3E%3Cpath d='M-10 48 C70 30 140 62 220 44 S340 28 410 40' fill='none' stroke='%23ffffff' stroke-width='6' stroke-linecap='round' opacity='.35'/%3E%3Cpath d='M-10 60 C80 46 150 70 230 58 S350 46 410 54' fill='none' stroke='%23003f80' stroke-width='8' stroke-linecap='round' opacity='.7'/%3E%3C/svg%3E") no-repeat bottom/100% 100%}
+.hero h2{font-size:30px;letter-spacing:.04em}
+.hero .big{letter-spacing:-.02em}
+.hero .big small{font-family:var(--head);font-size:22px;letter-spacing:.06em}
+.hero .row b{font-family:var(--head);font-weight:400;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.8}
+.hero .lvltag{color:#bfe8fb}
+
+/* Lists, labels and buttons. */
+.list{border-radius:16px}
+.list .nm{font-family:var(--head);font-size:18px;letter-spacing:.03em}
+.ann{border-left:3px solid var(--cyan)}
+.ann .tag{font-family:var(--head);color:var(--accent);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.ann h3{font-family:var(--body);font-weight:700;font-size:17px}
+.btn{border-radius:999px}
+.btn.pri{background:var(--mid);color:#fff;border-color:var(--mid)}
+.back{font-family:var(--head);font-size:16px;letter-spacing:.08em;color:var(--accent)}
+.board h3{font-size:26px;letter-spacing:.04em}
+.nogo h3{font-size:24px}
+.hours .h{border-radius:999px}
+.days .d>span:first-child{font-family:var(--head);font-size:15px;letter-spacing:.04em}
+.kv{border-radius:14px}
+.kv b{font-family:var(--head);font-weight:400;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+
+/* Store card on the News tab: deep pool blue, a faint ripple ring, cyan WhatsApp button. */
+.book{border-radius:22px;padding:20px 18px;background:linear-gradient(160deg,#0071bb 0%,#00488f 100%)}
+.book::after{content:"";position:absolute;right:-34px;bottom:-34px;width:140px;height:140px;border-radius:50%;border:2px solid #ffffff33;box-shadow:0 0 0 14px #ffffff12}
+.book h3{font-size:24px;letter-spacing:.06em}
+.book .tel{display:block;color:#fff;text-decoration:none;font-size:28px;font-weight:700}.book .tel small{display:block;font-size:14px;font-weight:400;opacity:.85}
+.book .btn.pri{background:var(--cyan);border-color:var(--cyan);color:#fff}
+
+nav.tabs a[aria-current=page]{color:var(--ink)}
+nav.tabs a[aria-current=page] svg{color:var(--accent)}
+
+@supports not (color: light-dark(#000, #fff)) { :root { --bg:#f3f6fb;--card:#fff;--ink:#0d1020;--mute:#5a6275;--line:#e0e6f0;--watch:#4f6277;--bg:#f5fafd;--card:#ffffff;--ink:#0e1b26;--mute:#5c7182;--line:#d9e8f2;--accent:#0076c0 } @media (prefers-color-scheme: dark) { :root { --bg:#0b0e18;--card:#151b2c;--ink:#eef2fa;--mute:#9aa6bf;--line:#252e46;--watch:#9fb2c6;--bg:#0a1826;--card:#112438;--ink:#eaf4fb;--mute:#9fb6c8;--line:#1f3850;--accent:#4cc0f2 } } }
