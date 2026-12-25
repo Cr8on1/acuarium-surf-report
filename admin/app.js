@@ -1405,3 +1405,4 @@ if (typeof window !== 'undefined') {
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') tick(); });
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && !TH.admin) loadPromo(); });
 }
+// acu-admin-d770d94c85

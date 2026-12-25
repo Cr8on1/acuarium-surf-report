@@ -1,7 +1,16 @@
-const V = 'acu-admin-0d8dc7c583';
+const V = 'acu-admin-d770d94c85';
 const DATA = ['https://acuarium-promo.pages.dev/', 'https://cr8on1.github.io/surf-map/']; // the promo and swell-map addresses when they live on other sites
 const SHELL = ['./', 'index.html', 'app.js', 'theme.js', 'theme.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo.png', 'fonts/figtree-400.woff2', 'fonts/figtree-700.woff2', 'fonts/marcellus-400.woff2'];
-self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
+// Install only a complete, matching set: each file is asked for by version, and the page, app and theme must carry this
+// version's stamp (build.py adds it). During a deploy a server can still hand out old files; then this install fails, the
+// phone keeps the version it has, and it tries again the next time the app opens.
+const STAMPED = ['./', 'index.html', 'app.js', 'theme.js'];
+const grab = async (c, u) => {
+  const r = await fetch((u === 'index.html' ? './' : u) + '?v=' + V, { cache: 'reload' }); // './' is the same page; Cloudflare redirects index.html to it
+  if (!r.ok || (STAMPED.includes(u) && !(await r.clone().text()).includes(V))) throw new Error('not ready: ' + u);
+  await c.put(u, r);
+};
+self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(SHELL.map(u => grab(c, u)))).then(() => self.skipWaiting())); });
 // Only this app's old caches go: other apps on the same site (the other brand, the owner app) keep theirs.
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && k.replace(/[^-]+$/, '') === V.replace(/[^-]+$/, '')).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
