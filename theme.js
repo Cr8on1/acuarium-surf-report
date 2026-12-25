@@ -55,5 +55,12 @@ window.THEME = {
   "repo": "acuarium-promo",
   "file": "promo.json"
  },
+ "gh": {
+  "owner": "Cr8on1",
+  "repo": "acuarium-promo",
+  "file": "promo.json"
+ },
+ "promoUrl": "https://acuarium-promo.pages.dev/promo.json",
+ "mapBase": "https://cr8on1.github.io/surf-map/",
  "share": "https://cr8on1.github.io/acuarium-surf-report/"
 };
