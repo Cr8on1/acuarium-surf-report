@@ -62,6 +62,7 @@ window.THEME = {
  },
  "promoUrl": "https://acuarium-promo.pages.dev/promo.json",
  "mapBase": "https://cr8on1.github.io/surf-map/",
- "share": "https://cr8on1.github.io/acuarium-surf-report/"
+ "movedTo": "https://acuarium-surf-report.pages.dev/",
+ "share": "https://acuarium-surf-report.pages.dev/"
 };
-// acu-9bcecdcc72
+// acu-7321836635
