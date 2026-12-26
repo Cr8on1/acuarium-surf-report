@@ -64,4 +64,4 @@ window.THEME = {
  "mapBase": "https://cr8on1.github.io/surf-map/",
  "admin": true
 };
-// acu-admin-dd46d73327
+// acu-admin-eae34d1130
