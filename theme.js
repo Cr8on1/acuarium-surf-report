@@ -65,4 +65,4 @@ window.THEME = {
  "movedTo": "https://acuarium-surf-report.pages.dev/",
  "share": "https://acuarium-surf-report.pages.dev/"
 };
-// acu-b50248ae1d
+// acu-c527fee2b3

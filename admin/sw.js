@@ -1,4 +1,4 @@
-const V = 'acu-admin-eae34d1130';
+const V = 'acu-admin-9c2e5946a2';
 const DATA = ['https://acuarium-promo.pages.dev/', 'https://cr8on1.github.io/surf-map/']; // the promo and swell-map addresses when they live on other sites
 const SHELL = ['./', 'index.html', 'app.js', 'theme.js', 'theme.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'logo.png', 'fonts/figtree-400.woff2', 'fonts/figtree-700.woff2', 'fonts/marcellus-400.woff2'];
 // Install only a complete, matching set: each file is asked for by version, and the page, app and theme must carry this
